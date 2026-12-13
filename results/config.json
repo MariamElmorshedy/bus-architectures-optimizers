@@ -1,0 +1,101 @@
+{
+  "busi": "Dataset_BUSI_with_GT",
+  "busbra": "BUS-BRA",
+  "busi_groups": "BUSI_groups.csv",
+  "out": "results",
+  "models": [
+    "resnet18",
+    "vgg16_bn",
+    "densenet121",
+    "mobilenet_v3_large",
+    "efficientnet_b0",
+    "convnext_tiny",
+    "vit_b_16",
+    "swin_t"
+  ],
+  "optimizers": [
+    "adam",
+    "adamw",
+    "rmsprop",
+    "lion"
+  ],
+  "folds": 5,
+  "only_folds": null,
+  "inner_val": 0.15,
+  "seed": 42,
+  "split_seed": 42,
+  "epochs": 25,
+  "patience": 7,
+  "lr_patience": 3,
+  "lr_factor": 0.5,
+  "batch_size": 16,
+  "img_size": 224,
+  "speckle_sigma": 0.08,
+  "speckle_p": 0.5,
+  "uniform_wd": null,
+  "lr_scale": 1.0,
+  "workers": 0,
+  "device": "auto",
+  "no_pretrained": false,
+  "save_checkpoints": false,
+  "quick": false,
+  "optimizer_hyperparameters": {
+    "adam": {
+      "lr": 0.0001,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "adamw": {
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "rmsprop": {
+      "lr": 1e-05,
+      "weight_decay": 0.0001,
+      "alpha": 0.99,
+      "momentum": 0.9,
+      "eps": 1e-08
+    },
+    "lion": {
+      "lr": 2e-05,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.99
+      ]
+    }
+  },
+  "pretrained_weights": {
+    "resnet18": "ResNet18_Weights.IMAGENET1K_V1",
+    "vgg16_bn": "VGG16_BN_Weights.IMAGENET1K_V1",
+    "densenet121": "DenseNet121_Weights.IMAGENET1K_V1",
+    "mobilenet_v3_large": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+    "efficientnet_b0": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "convnext_tiny": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+    "vit_b_16": "ViT_B_16_Weights.IMAGENET1K_V1",
+    "swin_t": "Swin_T_Weights.IMAGENET1K_V1"
+  },
+  "scheduler": {
+    "type": "ReduceLROnPlateau",
+    "mode": "max",
+    "monitor": "inner-val accuracy",
+    "factor": 0.5,
+    "patience": 3
+  },
+  "early_stopping": {
+    "monitor": "inner-val accuracy",
+    "patience": 7
+  },
+  "loss": "CrossEntropyLoss, inverse-frequency class weights N/(3*n_c) from the training part of each fold",
+  "torch_version": "2.6.0",
+  "torchvision_version": "0.21.0"
+}

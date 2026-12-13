@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.pt
+*.pth
+Dataset_BUSI_with_GT/
+BUS-BRA/
+*.zip
+.DS_Store
